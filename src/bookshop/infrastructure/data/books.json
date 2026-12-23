@@ -1,0 +1,362 @@
+[
+ {
+  "id": "b01",
+  "title": "The Salt Cartographer",
+  "author": "Ines Varrow",
+  "genre": "fantasy",
+  "year": 2014,
+  "price_cents": 1099,
+  "description": "A mapmaker charts an ocean whose islands move each night, and is hired by a queen who wants one of them erased."
+ },
+ {
+  "id": "b02",
+  "title": "Lanterns Under Harrowmere",
+  "author": "Ines Varrow",
+  "genre": "fantasy",
+  "year": 2018,
+  "price_cents": 1199,
+  "description": "In a drowned city, divers trade in bottled light until one lantern begins to answer back."
+ },
+ {
+  "id": "b03",
+  "title": "The Clockwork Orchard",
+  "author": "Tobin Ashgrove",
+  "genre": "fantasy",
+  "year": 2009,
+  "price_cents": 899,
+  "description": "Two sisters inherit a garden of mechanical trees that only fruits when someone tells the truth."
+ },
+ {
+  "id": "b04",
+  "title": "A Crown of Small Bones",
+  "author": "Merrit Sole",
+  "genre": "fantasy",
+  "year": 2021,
+  "price_cents": 1399,
+  "description": "A reluctant necromancer must raise a dead king for a single day to settle a treaty."
+ },
+ {
+  "id": "b05",
+  "title": "The Weather Thief",
+  "author": "Odalys Finch",
+  "genre": "fantasy",
+  "year": 2016,
+  "price_cents": 999,
+  "description": "A young pickpocket steals a storm from a wizard and cannot find anyone willing to buy it."
+ },
+ {
+  "id": "b06",
+  "title": "Orbit of Quiet Machines",
+  "author": "Dara Okonjo-Bell",
+  "genre": "science fiction",
+  "year": 2019,
+  "price_cents": 1299,
+  "description": "The last maintenance engineer on an abandoned space station finds the robots holding a funeral."
+ },
+ {
+  "id": "b07",
+  "title": "Nine Minutes to Europa",
+  "author": "Dara Okonjo-Bell",
+  "genre": "science fiction",
+  "year": 2022,
+  "price_cents": 1499,
+  "description": "A rescue crew races to an ice moon where a drilling team has stopped answering, but keeps sending music."
+ },
+ {
+  "id": "b08",
+  "title": "The Borrowed Sun",
+  "author": "Kell Amsden",
+  "genre": "science fiction",
+  "year": 2011,
+  "price_cents": 899,
+  "description": "A colony ship powered by a captive star discovers that the star is running out of patience."
+ },
+ {
+  "id": "b09",
+  "title": "Seedbank Seven",
+  "author": "Priya Lanternwood",
+  "genre": "science fiction",
+  "year": 2020,
+  "price_cents": 1199,
+  "description": "After the harvests fail, a botanist guards the final vault of seeds from the government that built it."
+ },
+ {
+  "id": "b10",
+  "title": "Memory, Lightly Used",
+  "author": "Kell Amsden",
+  "genre": "science fiction",
+  "year": 2017,
+  "price_cents": 999,
+  "description": "A dealer in second-hand memories buys one that shows his own murder."
+ },
+ {
+  "id": "b11",
+  "title": "The Vicar's Third Alibi",
+  "author": "Hester Plumley",
+  "genre": "mystery",
+  "year": 2013,
+  "price_cents": 799,
+  "description": "When the church treasurer is poisoned at a village fete, the kindest man in the parish has too many explanations."
+ },
+ {
+  "id": "b12",
+  "title": "Death at Low Tide",
+  "author": "Hester Plumley",
+  "genre": "mystery",
+  "year": 2015,
+  "price_cents": 849,
+  "description": "A retired ferry captain investigates a body that washes ashore wearing his own missing coat."
+ },
+ {
+  "id": "b13",
+  "title": "The Locked Greenhouse",
+  "author": "Hester Plumley",
+  "genre": "mystery",
+  "year": 2019,
+  "price_cents": 899,
+  "description": "A prize orchid grower is found dead in a sealed glasshouse, and every suspect is a gardener."
+ },
+ {
+  "id": "b14",
+  "title": "Nobody Leaves Marlow Street",
+  "author": "Conrad Vey",
+  "genre": "mystery",
+  "year": 2012,
+  "price_cents": 949,
+  "description": "A detective with failing eyesight hunts a killer who only strikes during power cuts."
+ },
+ {
+  "id": "b15",
+  "title": "The Forger's Daughter-in-Law",
+  "author": "Lucinda Raske",
+  "genre": "mystery",
+  "year": 2023,
+  "price_cents": 1299,
+  "description": "An art restorer realises the masterpiece on her bench was painted last week by someone in her family."
+ },
+ {
+  "id": "b16",
+  "title": "A Room Facing the Station",
+  "author": "Conrad Vey",
+  "genre": "thriller",
+  "year": 2016,
+  "price_cents": 999,
+  "description": "A night clerk notices that the same passenger arrives on the last train every evening and never leaves."
+ },
+ {
+  "id": "b17",
+  "title": "Cold Signal",
+  "author": "Marguerite Tolland",
+  "genre": "thriller",
+  "year": 2021,
+  "price_cents": 1299,
+  "description": "A radio operator in Arctic Norway picks up a distress call from a submarine lost forty years ago."
+ },
+ {
+  "id": "b18",
+  "title": "The Eleventh Courier",
+  "author": "Marguerite Tolland",
+  "genre": "thriller",
+  "year": 2018,
+  "price_cents": 1099,
+  "description": "A bicycle messenger opens the wrong parcel and has until dawn to cross a city that is hunting her."
+ },
+ {
+  "id": "b19",
+  "title": "Zero Witnesses",
+  "author": "Anton Brisk",
+  "genre": "thriller",
+  "year": 2020,
+  "price_cents": 1199,
+  "description": "A court interpreter hears a confession nobody else in the room can understand."
+ },
+ {
+  "id": "b20",
+  "title": "Bread for Beginners",
+  "author": "Odette Marchbank",
+  "genre": "cookery",
+  "year": 2015,
+  "price_cents": 1899,
+  "description": "Sourdough, flatbreads and rolls explained step by step, with a chapter on rescuing dough that will not rise."
+ },
+ {
+  "id": "b21",
+  "title": "The One-Pan Winter",
+  "author": "Odette Marchbank",
+  "genre": "cookery",
+  "year": 2020,
+  "price_cents": 1999,
+  "description": "Warming stews, roasts and bakes for cold evenings, all made in a single dish with little washing up."
+ },
+ {
+  "id": "b22",
+  "title": "Spice Without Fear",
+  "author": "Rafiq Damani",
+  "genre": "cookery",
+  "year": 2018,
+  "price_cents": 2199,
+  "description": "A friendly tour of cumin, cardamom and chilli, with quick weeknight curries and homemade spice blends."
+ },
+ {
+  "id": "b23",
+  "title": "Dinner from the Allotment",
+  "author": "Wren Holloway",
+  "genre": "cookery",
+  "year": 2017,
+  "price_cents": 1799,
+  "description": "Vegetarian recipes arranged by season for people who grow more courgettes than they can eat."
+ },
+ {
+  "id": "b24",
+  "title": "Small Gardens, Big Harvests",
+  "author": "Wren Holloway",
+  "genre": "gardening",
+  "year": 2014,
+  "price_cents": 1699,
+  "description": "How to grow vegetables on balconies, patios and windowsills, from soil to slug control."
+ },
+ {
+  "id": "b25",
+  "title": "The Patient Gardener",
+  "author": "Isolde Fenwright",
+  "genre": "gardening",
+  "year": 2010,
+  "price_cents": 1499,
+  "description": "A month-by-month guide to pruning, planting and doing nothing at the right time."
+ },
+ {
+  "id": "b26",
+  "title": "Wild Corners",
+  "author": "Isolde Fenwright",
+  "genre": "gardening",
+  "year": 2022,
+  "price_cents": 1899,
+  "description": "Turn a neglected lawn into a meadow that feeds bees, butterflies and birds."
+ },
+ {
+  "id": "b27",
+  "title": "The Lighthouse Keepers' Strike",
+  "author": "Edmund Garrow",
+  "genre": "history",
+  "year": 2011,
+  "price_cents": 1599,
+  "description": "How a few hundred isolated workers stopped the shipping of an empire in the winter of 1887."
+ },
+ {
+  "id": "b28",
+  "title": "Tea, Rope and Gunpowder",
+  "author": "Edmund Garrow",
+  "genre": "history",
+  "year": 2016,
+  "price_cents": 1799,
+  "description": "Three ordinary cargoes and the wars, fortunes and smugglers that followed them around the world."
+ },
+ {
+  "id": "b29",
+  "title": "The Women Who Drew the Sky",
+  "author": "Farah Lindqvist",
+  "genre": "history",
+  "year": 2021,
+  "price_cents": 1999,
+  "description": "The forgotten astronomers who catalogued the stars by hand while others took the credit."
+ },
+ {
+  "id": "b30",
+  "title": "A Short History of Queues",
+  "author": "Barnaby Tull",
+  "genre": "history",
+  "year": 2019,
+  "price_cents": 1199,
+  "description": "A funny account of waiting in line, from Roman bakeries to airport security."
+ },
+ {
+  "id": "b31",
+  "title": "Letters to a Stubborn Heart",
+  "author": "Camille Oduya",
+  "genre": "romance",
+  "year": 2017,
+  "price_cents": 799,
+  "description": "Rival editors at a struggling newspaper fall in love through the anonymous advice column they both write."
+ },
+ {
+  "id": "b32",
+  "title": "The Bakery at the End of the Pier",
+  "author": "Rosalind Peake",
+  "genre": "romance",
+  "year": 2020,
+  "price_cents": 849,
+  "description": "A heartbroken pastry chef returns to her seaside home town and finds her first love running the shop next door."
+ },
+ {
+  "id": "b33",
+  "title": "Midsummer, Unexpectedly",
+  "author": "Rosalind Peake",
+  "genre": "romance",
+  "year": 2022,
+  "price_cents": 899,
+  "description": "Two strangers are accidentally booked into the same cottage for the longest week of the year."
+ },
+ {
+  "id": "b34",
+  "title": "The Otter Who Collected Hats",
+  "author": "Pippa Nettle",
+  "genre": "children",
+  "year": 2016,
+  "price_cents": 699,
+  "description": "A cheerful picture book about an otter who learns that sharing is better than owning."
+ },
+ {
+  "id": "b35",
+  "title": "Goodnight, Little Engine Shed",
+  "author": "Pippa Nettle",
+  "genre": "children",
+  "year": 2019,
+  "price_cents": 699,
+  "description": "A gentle bedtime story in which sleepy trains say goodnight one by one."
+ },
+ {
+  "id": "b36",
+  "title": "Maya and the Moon Bicycle",
+  "author": "Tobin Ashgrove",
+  "genre": "children",
+  "year": 2021,
+  "price_cents": 799,
+  "description": "A girl who is afraid of the dark rides a silver bicycle to the moon and brings back a night light."
+ },
+ {
+  "id": "b37",
+  "title": "The Dinosaur in Flat Nine",
+  "author": "Barnaby Tull",
+  "genre": "children",
+  "year": 2018,
+  "price_cents": 749,
+  "description": "Something large is living upstairs, and it has discovered the piano."
+ },
+ {
+  "id": "b38",
+  "title": "Thinking in Small Steps",
+  "author": "Naveen Straithe",
+  "genre": "self-help",
+  "year": 2018,
+  "price_cents": 1299,
+  "description": "Practical ways to stop putting things off, with exercises that take less than ten minutes."
+ },
+ {
+  "id": "b39",
+  "title": "The Quiet Hour",
+  "author": "Naveen Straithe",
+  "genre": "self-help",
+  "year": 2021,
+  "price_cents": 1399,
+  "description": "A guide to better sleep and calmer evenings for people whose minds will not switch off."
+ },
+ {
+  "id": "b40",
+  "title": "Money for the Easily Bored",
+  "author": "Greta Holm",
+  "genre": "self-help",
+  "year": 2022,
+  "price_cents": 1499,
+  "description": "Budgeting, saving and getting out of debt, explained without spreadsheets."
+ }
+]

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookshop-assistant"
+version = "0.1.0"
+description = "A small AI agent over a made-up bookshop: search, safe queries, streaming, evaluation."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["anthropic>=2.25,<3", "fastapi", "numpy", "pydantic>=2", "uvicorn"]
+
+[project.optional-dependencies]
+dev = ["httpx", "mypy", "pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"bookshop.infrastructure" = ["data/*.json"]
+"bookshop.api" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+files = ["src", "evals"]
+strict = true

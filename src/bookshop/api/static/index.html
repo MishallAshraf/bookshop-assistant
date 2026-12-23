@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Books assistant</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f7f8f7, #151918); --card: light-dark(#fff, #1e2422);
+    --ink: light-dark(#1b2321, #e6ebe9); --soft: light-dark(#5d6966, #9aa7a3);
+    --line: light-dark(#d9dfdc, #333c39); --accent: light-dark(#13624f, #6cc7ad); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, sans-serif;
+    height: 100dvh; display: flex; flex-direction: column; }
+  header, footer { background: var(--card); border: 0 solid var(--line); padding: 12px max(16px, calc(50% - 380px)); }
+  header { border-bottom-width: 1px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  h1 { font-size: 1.05rem; margin: 0; flex: 1; min-width: 180px; }
+  #mode { color: var(--soft); font-size: .85rem; flex-basis: 100%; }
+  main { flex: 1; overflow-y: auto; padding: 20px max(16px, calc(50% - 380px)); }
+  .you { font-weight: 600; margin: 28px 0 8px; overflow-wrap: anywhere; }
+  .you:first-child { margin-top: 0; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .problem { color: light-dark(#a12a1c, #ff9d8f); }
+  details { font-size: .85rem; color: var(--soft); margin: 4px 0; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow-y: auto; margin: 4px 0;
+    padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; }
+  input, select, button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px 12px; }
+  button { cursor: pointer; }
+  #send { background: var(--accent); color: light-dark(#fff, #10201b); border-color: transparent; min-width: 76px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  #examples button { background: var(--card); text-align: left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lantern Books assistant</h1>
+  <label>Ask as <select id="user"></select></label>
+  <button id="new" type="button">New chat</button>
+  <div id="mode"></div>
+</header>
+<main id="log" aria-live="polite"></main>
+<footer>
+  <form id="form">
+    <input id="question" aria-label="Your question" placeholder="Ask about books, stock or sales" maxlength="2000" autocomplete="off" required>
+    <button id="send">Send</button>
+  </form>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = ["Something spooky set in the Arctic", "Vegetarian recipes from my garden",
+  "What are the best-selling genres?", "How many fantasy books are in stock by branch?"];
+let conversation = null, running = null;
+
+function add(parent, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text ?? "";   // never innerHTML: replies are untrusted
+  return parent.appendChild(node);
+}
+function reset() {
+  running?.abort();
+  conversation = null;
+  $("log").replaceChildren();
+  const box = add($("log"), "div"); box.id = "examples";
+  for (const text of EXAMPLES) add(box, "button", "", text).onclick = () => ask(text);
+}
+function pretty(text) { try { return JSON.stringify(JSON.parse(text), null, 1); } catch { return text; } }
+
+async function* events(response) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return;
+    buffer += value;
+    const frames = buffer.split("\n\n");
+    buffer = frames.pop();          // the last piece may be incomplete
+    for (const f of frames) {
+      const [, name, data] = f.match(/^event: (.*)\ndata: (.*)$/);
+      yield [name, JSON.parse(data)];
+    }
+  }
+}
+
+async function ask(question) {
+  if (running) return;
+  const mine = running = new AbortController();
+  $("examples")?.remove();
+  $("send").textContent = "Stop";
+  $("question").value = "";
+  const log = $("log");
+  add(log, "div", "you", question);
+  const reply = add(log, "div"), steps = {};
+  const waiting = add(reply, "div", "", "Thinking…");
+  let text = null, ended = false;
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST", signal: mine.signal,
+      headers: { "Content-Type": "application/json", "X-Demo-User": $("user").value },
+      body: JSON.stringify({ question, conversation_id: conversation }),
+    });
+    if (!response.ok) throw new Error(response.status === 404
+      ? "This chat has expired. Please start a new one." : `The server answered ${response.status}.`);
+    for await (const [name, data] of events(response)) {
+      const follow = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+      if (name === "started") conversation = data.conversation_id;
+      if (name === "tool_started") {
+        const box = steps[data.id] = add(reply, "details");
+        add(box, "summary", "", `${data.name} …`);
+        add(box, "pre", "", JSON.stringify(data.arguments, null, 1));
+        text = null;
+      }
+      if (name === "tool_finished") {
+        const box = steps[data.id];
+        box.firstChild.textContent = `${data.name}: ${data.ok ? "done" : "problem"} in ${data.milliseconds} ms`;
+        add(box, "pre", "", pretty(data.content));
+      }
+      if (name === "text") { waiting.remove(); text ??= add(reply, "div", "text"); text.textContent += data.text; }
+      if (name === "failed") add(reply, "div", "problem", data.message);
+      if (name === "finished" || name === "failed") ended = true;
+      if (follow) log.scrollTop = log.scrollHeight;
+    }
+    if (!ended) throw new Error("The connection closed before the reply finished.");
+  } catch (error) {
+    add(reply, "div", mine.signal.aborted ? "" : "problem", mine.signal.aborted ? "Stopped." : error.message);
+  } finally {
+    waiting.remove();
+    if (running === mine) { running = null; $("send").textContent = "Send"; $("question").focus(); }
+  }
+}
+
+$("form").onsubmit = event => {
+  event.preventDefault();
+  if (running) running.abort(); else ask($("question").value.trim());
+};
+// "Stop" must work even though the empty question box is required.
+$("send").onclick = event => { if (running) { event.preventDefault(); running.abort(); } };
+$("new").onclick = reset;
+$("user").onchange = reset;
+fetch("/api/info").then(r => r.json()).then(info => {
+  for (const user of info.users) add($("user"), "option", "", user.label).value = user.id;
+  $("mode").textContent = info.mode === "demo"
+    ? "Demo mode: simple rules, not an AI model. The search and data tools are real. All data is made up."
+    : "Answers come from an AI model and can be wrong. All data is made up.";
+  reset();
+});
+</script>
+</body>
+</html>
