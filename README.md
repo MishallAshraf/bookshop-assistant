@@ -1,9 +1,17 @@
 # Bookshop assistant
 
+[![checks](https://github.com/MishallAshraf/bookshop-assistant/actions/workflows/checks.yml/badge.svg)](https://github.com/MishallAshraf/bookshop-assistant/actions/workflows/checks.yml)
+
 A small AI agent for a made-up bookshop. It finds books, answers questions about stock
 and sales, streams its replies, and only shows people what they are allowed to see.
 
 It runs offline with no account. All books, people and figures are invented.
+
+**[Try the recorded demo](https://mishallashraf.github.io/demos/bookshop/)** in your browser.
+
+![Sam, who works at the Harbour branch, asks for the best-selling genres. The opened step shows the query plan, and the answer covers Harbour only.](docs/screenshot.jpg)
+
+The demo and screenshot use the offline mode, where simple rules stand in for the AI model.
 
 ## Run it
 
@@ -71,6 +79,10 @@ mypy
 python -m evals.run_search
 python -m evals.run_agent            # add --claude for the real model (costs money)
 ```
+
+GitHub runs all of these on every push, using the offline model.
+
+To rebuild the recorded demo: `python -m tools.build_replay replay.html`.
 
 Search results, as the average share of wanted books in the top five:
 

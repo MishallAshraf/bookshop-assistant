@@ -32,5 +32,5 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
 
 [tool.mypy]
-files = ["src", "evals"]
+files = ["src", "evals", "tools"]
 strict = true
